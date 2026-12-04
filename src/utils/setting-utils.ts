@@ -1,8 +1,13 @@
 import {
 	AUTO_MODE,
+	type BLOG_STYLE,
 	DARK_MODE,
+	DEFAULT_STYLE,
 	DEFAULT_THEME,
 	LIGHT_MODE,
+	STYLE_CACTUS,
+	STYLE_KOHARU,
+	STYLE_PAPER,
 } from "@constants/constants.ts";
 import { expressiveCodeConfig } from "@/config";
 import type { LIGHT_DARK_MODE } from "@/types/config";
@@ -58,4 +63,23 @@ export function setTheme(theme: LIGHT_DARK_MODE): void {
 
 export function getStoredTheme(): LIGHT_DARK_MODE {
 	return (localStorage.getItem("theme") as LIGHT_DARK_MODE) || DEFAULT_THEME;
+}
+
+const VALID_STYLES: BLOG_STYLE[] = [STYLE_KOHARU, STYLE_PAPER, STYLE_CACTUS];
+
+export function applyStyleToDocument(style: BLOG_STYLE): void {
+	document.documentElement.setAttribute("data-style", style);
+}
+
+export function setStyle(style: BLOG_STYLE): void {
+	localStorage.setItem("blog-style", style);
+	applyStyleToDocument(style);
+}
+
+export function getStoredStyle(): BLOG_STYLE {
+	const stored = localStorage.getItem("blog-style") as BLOG_STYLE | null;
+	if (stored && VALID_STYLES.includes(stored)) {
+		return stored;
+	}
+	return DEFAULT_STYLE;
 }

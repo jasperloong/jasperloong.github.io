@@ -1,0 +1,107 @@
+/* Three dynamic blog style presets: koharu (anime pink-blue), paper (minimal editorial), cactus (developer notes) */
+
+/* 1. Koharu: 粉蓝萌系 */
+html[data-style="koharu"] {
+	--hue: 342;
+	--radius-large: 1.25rem;
+	--primary: oklch(0.68 0.16 345);
+	--btn-content: oklch(0.55 0.14 345);
+	--link-underline: oklch(0.84 0.10 225);
+	--link-hover: oklch(0.68 0.16 345);
+}
+
+html.dark[data-style="koharu"] {
+	--primary: oklch(0.76 0.14 345);
+	--btn-content: oklch(0.80 0.10 220);
+	--link-underline: oklch(0.52 0.10 225);
+}
+
+html[data-style="koharu"] body {
+	background: linear-gradient(135deg, #fff5f8 0%, #eef7ff 55%, #f7f3ff 100%) fixed;
+}
+
+html.dark[data-style="koharu"] body {
+	background: linear-gradient(135deg, #1a1523 0%, #121a28 55%, #161826 100%) fixed;
+}
+
+html[data-style="koharu"] .card-base {
+	background: rgba(255, 255, 255, 0.84);
+	backdrop-filter: blur(10px);
+	border: 1px solid rgba(244, 143, 177, 0.25);
+	box-shadow: 0 6px 24px -6px rgba(125, 178, 255, 0.18);
+}
+
+html.dark[data-style="koharu"] .card-base {
+	background: rgba(28, 26, 40, 0.82);
+	backdrop-filter: blur(10px);
+	border: 1px solid rgba(125, 211, 252, 0.16);
+	box-shadow: 0 6px 24px -6px rgba(0, 0, 0, 0.35);
+}
+
+/* 2. Paper: 极简阅读 (AstroPaper 风格) */
+html[data-style="paper"] {
+	--hue: 245;
+	--radius-large: 0.375rem;
+	--page-bg: #fafafa;
+	--card-bg: #ffffff;
+	--primary: oklch(0.48 0.16 255);
+}
+
+html.dark[data-style="paper"] {
+	--page-bg: #18181b;
+	--card-bg: #1f1f24;
+	--primary: oklch(0.75 0.14 245);
+}
+
+html[data-style="paper"] .card-base {
+	border: 1px solid rgba(0, 0, 0, 0.08);
+	box-shadow: none !important;
+}
+
+html.dark[data-style="paper"] .card-base {
+	border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (min-width: 1024px) {
+	html[data-style="paper"] #sidebar {
+		display: none !important;
+	}
+	html[data-style="paper"] #main-grid {
+		grid-template-columns: minmax(0, 50rem) !important;
+		justify-content: center;
+	}
+}
+
+/* 3. Cactus: 笔记轻风 (Astro Cactus 风格) */
+html[data-style="cactus"] {
+	--hue: 155;
+	--radius-large: 0.5rem;
+	--page-bg: #f6f7f5;
+	--card-bg: #ffffff;
+	--primary: oklch(0.56 0.15 155);
+}
+
+html.dark[data-style="cactus"] {
+	--page-bg: #151716;
+	--card-bg: #1c1f1d;
+	--primary: oklch(0.72 0.14 155);
+}
+
+html[data-style="cactus"] .card-base {
+	border: 1px solid rgba(16, 185, 129, 0.16);
+}
+
+html[data-style="cactus"] #navbar a,
+html[data-style="cactus"] .post-card-title {
+	font-family: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+html[data-style="cactus"] .post-card-cover {
+	display: none !important;
+}
+
+html[data-style="cactus"] .post-card-body {
+	width: 100% !important;
+	padding-top: 1.125rem;
+	padding-bottom: 1.125rem;
+}

@@ -11,6 +11,7 @@ import {
 	BANNER_HEIGHT_EXTEND,
 	BANNER_HEIGHT_HOME,
 	DARK_MODE,
+	DEFAULT_STYLE,
 	DEFAULT_THEME,
 	LIGHT_MODE,
 	PAGE_WIDTH,
@@ -19,6 +20,7 @@ import { defaultFavicons } from "../constants/icon";
 import type { Favicon } from "../types/config";
 import { pathsEqual, url } from "../utils/url-utils";
 import "katex/dist/katex.css";
+import "../styles/style-presets.css";
 
 interface Props {
 	title?: string;
@@ -110,7 +112,15 @@ const bannerOffset =
 		))}
 
 		<!-- Set the theme before the page is rendered to avoid a flash -->
-		<script is:inline define:vars={{DEFAULT_THEME, LIGHT_MODE, DARK_MODE, AUTO_MODE, BANNER_HEIGHT_EXTEND, PAGE_WIDTH, configHue}}>
+		<script is:inline define:vars={{DEFAULT_THEME, DEFAULT_STYLE, LIGHT_MODE, DARK_MODE, AUTO_MODE, BANNER_HEIGHT_EXTEND, PAGE_WIDTH, configHue}}>
+			// Load the blog style preset from local storage
+			const savedStyle = localStorage.getItem('blog-style');
+			const validStyles = ['koharu', 'paper', 'cactus'];
+			document.documentElement.setAttribute(
+				'data-style',
+				savedStyle && validStyles.includes(savedStyle) ? savedStyle : DEFAULT_STYLE
+			);
+
 			// Load the theme from local storage
 			const theme = localStorage.getItem('theme') || DEFAULT_THEME;
 			switch (theme) {

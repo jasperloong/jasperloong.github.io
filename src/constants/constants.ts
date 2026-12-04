@@ -15,3 +15,12 @@ export const MAIN_PANEL_OVERLAPS_BANNER_HEIGHT = 3.5;
 
 // Page width: rem
 export const PAGE_WIDTH = 75;
+
+export const STYLE_KOHARU = "koharu",
+	STYLE_PAPER = "paper",
+	STYLE_CACTUS = "cactus";
+export const DEFAULT_STYLE = STYLE_KOHARU;
+export type BLOG_STYLE =
+	| typeof STYLE_KOHARU
+	| typeof STYLE_PAPER
+	| typeof STYLE_CACTUS;
